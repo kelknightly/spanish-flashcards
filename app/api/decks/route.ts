@@ -114,8 +114,8 @@ export async function GET(request: NextRequest) {
       created_at, last_studied_at
     FROM decks
     WHERE user_id = ${user.id}
-      AND (${bookFilter} IS NULL OR book_number = ${bookFilter})
-      AND (${chapterFilter} IS NULL OR chapter_number = ${chapterFilter})
+      AND (${bookFilter}::int IS NULL OR book_number = ${bookFilter}::int)
+      AND (${chapterFilter}::int IS NULL OR chapter_number = ${chapterFilter}::int)
     ORDER BY
       book_number    ASC NULLS LAST,
       chapter_number ASC NULLS LAST,
