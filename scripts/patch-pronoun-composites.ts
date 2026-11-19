@@ -262,7 +262,7 @@ for (const deck of decks) {
         position: i,
       }
     })
-    .filter(Boolean)
+    .filter((r): r is NonNullable<typeof r> => r !== null)
 
   const { error: insertErr } = await sb.from('cards').insert(cardRows)
   if (insertErr) {

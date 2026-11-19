@@ -535,7 +535,7 @@ async function main() {
             position: freePositions[i] ?? (keepCards.length + i),
           }
         })
-        .filter(Boolean)
+        .filter((r): r is NonNullable<typeof r> => r !== null)
 
       const { error: insertErr } = await sb.from('cards').insert(newCardRows)
       if (insertErr) {
