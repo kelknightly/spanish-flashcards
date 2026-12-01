@@ -324,7 +324,7 @@ async function seedChapterDeck(
         position: i,
       }
     })
-    .filter(Boolean)
+    .filter((r): r is NonNullable<typeof r> => r !== null)
 
   const { error: cardsErr } = await sb.from('cards').insert(cardRows)
   if (cardsErr) {

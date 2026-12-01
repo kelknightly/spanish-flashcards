@@ -241,7 +241,7 @@ async function main() {
           position: maxPosition + 1 + i,
         }
       })
-      .filter(Boolean)
+      .filter((r): r is NonNullable<typeof r> => r !== null)
 
     const { error } = await sb.from('cards').insert(cardRows)
     if (error) {

@@ -397,7 +397,7 @@ async function main() {
     // ── CHECK 3: Tense match ─────────────────────────────────────────────
     // First pass: fast regex check for verbs-conditional, verbs-perfect, verbs-future,
     // verbs-present, verbs-imperfect (regex is more reliable than Gemini for these).
-    let tenseMismatchIds = new Set<string>()
+    const tenseMismatchIds = new Set<string>()
     const REGEX_SUFFICIENT = new Set(['verbs-conditional', 'verbs-perfect', 'verbs-future', 'verbs-present'])
     if (deck.subcategory.startsWith('verbs-')) {
       for (const card of deckCards) {
@@ -535,7 +535,7 @@ async function main() {
             position: freePositions[i] ?? (keepCards.length + i),
           }
         })
-        .filter(Boolean)
+        .filter((r): r is NonNullable<typeof r> => r !== null)
 
       const { error: insertErr } = await sb.from('cards').insert(newCardRows)
       if (insertErr) {

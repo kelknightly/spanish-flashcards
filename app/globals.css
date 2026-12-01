@@ -58,8 +58,9 @@
 /* ─── Glassmorphism panel ───────────────────────────────────────────── */
 .glass {
   background: rgba(26, 21, 48, 0.6);
-  backdrop-filter: blur(16px);
+  /* Prefixed first: Next 16's CSS minifier drops the unprefixed property when it comes first. */
   -webkit-backdrop-filter: blur(16px);
+  backdrop-filter: blur(16px);
   border: 1px solid rgba(255, 255, 255, 0.08);
 }
 
